@@ -1,0 +1,3513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTICARE | Autism Screening & Support</title>
+<style>
+:root {
+    --primary:#5267c9;
+    --dark:#3d50ad;
+    --secondary:#e9edff;
+    --bg:#f5f7fc;
+    --text:#26304a;
+    --muted:#69738b;
+    --border:#e1e6f0;
+    --success:#21865c;
+    --danger:#bd4545;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:white;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:var(--primary);letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{border:0;padding:11px 18px;border-radius:9px;background:var(--primary);color:white;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:var(--dark)}
+button.secondary{background:var(--secondary);color:var(--dark)}
+button.danger{background:var(--danger)}
+button:disabled{opacity:.6;cursor:not-allowed}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+section{display:none}
+section.active{display:block}
+.hero{background:linear-gradient(130deg,#e8edff,#f5f0ff);border-radius:22px;padding:50px 30px;text-align:center;margin-bottom:30px}
+.hero h1{font-size:38px;color:var(--dark)}
+.hero p{max-width:720px;margin:0 auto 25px;color:var(--muted);font-size:17px}
+.card,.feature,.profile-item,.support-card{background:white;border:1px solid var(--border);border-radius:15px;padding:22px;margin-bottom:18px}
+.card{box-shadow:0 8px 28px rgba(35,48,90,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.feature{padding:25px}
+.feature .emoji{font-size:35px}
+h1,h2,h3{line-height:1.3}
+.page-title{color:var(--dark)}
+.muted{color:var(--muted)}
+form{max-width:480px;margin:auto}
+input,select{width:100%;padding:12px;margin:7px 0 17px;border:1px solid var(--border);border-radius:8px;font-size:15px;background:white;color:var(--text)}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  margin: 7px 0 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+  color: var(--text);
+  resize: vertical;
+}
+
+label{font-weight:600;font-size:14px}
+.question{padding:18px;background:#f8f9ff;border:1px solid var(--border);border-radius:10px;margin:14px 0}
+.question select{margin-bottom:0}
+.notice{background:#fff8e7;border-left:4px solid #e3ae42;padding:15px;border-radius:8px;color:#66501e;margin:18px 0}
+.success{color:var(--success);font-weight:bold}
+.error{color:var(--danger);font-weight:bold}
+.result-box,.summary-box{background:#f0f3ff;border-radius:12px;padding:18px;margin-top:15px}
+.history-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.summary-box strong{display:block;font-size:24px;color:var(--dark)}
+.profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.support-header{background:linear-gradient(120deg,#e7edff,#f2edff);padding:30px;border-radius:17px;margin-bottom:22px}
+.support-card ul{padding-left:22px}
+.support-card li{margin-bottom:7px}
+.check-row{display:flex;gap:10px;margin:10px 0}
+.check-row input{width:auto;margin:4px 0 0}
+footer{text-align:center;color:var(--muted);padding:30px 15px;margin-top:40px;border-top:1px solid var(--border)}
+.hidden{display:none!important}
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center}
+ .hero{padding:30px 18px}
+ .hero h1{font-size:29px}
+ main{margin-top:20px;padding:0 13px}
+}
+@media print {
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  header,
+  nav,
+  footer,
+  button,
+  #mainNav,
+  .notice {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #cccccc;
+    page-break-inside: avoid;
+  }
+
+  h2, h3, h4 {
+    color: black !important;
+  }
+
+  #savedPlans {
+    display: block !important;
+  }
+
+  #savedPlansList {
+    display: block !important;
+  }
+}
+.routine-task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+.routine-task-card h4,
+.routine-task-card p {
+  margin: 0;
+}
+
+.routine-task-card label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.routine-task-card label input {
+  width: auto;
+  margin: 0;
+}
+
+.routine-task-card button {
+  width: fit-content;
+}
+.dashboard-overview {
+  margin: 20px 0;
+}
+
+.dashboard-overview h2 {
+  margin-bottom: 18px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.overview-card {
+  background: #f0f6ff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.overview-card h3 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.overview-card p {
+  margin: 5px 0;
+}
+
+.overview-card h2 {
+  font-size: 28px;
+  margin: 8px 0 0;
+  color: #315b9a;
+}
+
+@media (max-width: 600px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-summary {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f8faff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.progress-summary h2 {
+  margin-bottom: 20px;
+}
+
+.progress-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.progress-item span {
+  font-weight: 600;
+}
+
+.progress-track {
+  grid-column: 1;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.completed-fill {
+  background: #22a06b;
+}
+
+.pending-fill {
+  background: #e6a23c;
+}
+
+.progress-item strong {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 18px;
+}
+
+.weekly-progress {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f8faff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.weekly-progress h2 {
+  margin-bottom: 10px;
+}
+
+.weekly-day {
+  display: grid;
+  grid-template-columns: 75px 1fr 35px;
+  gap: 10px;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.weekly-day-name {
+  font-weight: 600;
+}
+
+.weekly-track {
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.weekly-fill {
+  height: 100%;
+  width: 0%;
+  background: #22a06b;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.weekly-summary {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.weekly-summary p {
+  margin: 8px 0;
+}
+
+/* Age Group Selection Design */
+#ageGroupSelection .card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+#ageGroupSelection h2 {
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+#ageGroupSelection label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8f9ff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#ageGroupSelection label:hover {
+  background: #edf0ff;
+  border-color: var(--primary);
+}
+
+#ageGroupSelection input[type="radio"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  flex: 0 0 19px;
+  accent-color: var(--primary);
+}
+
+#ageGroupSelection button {
+  margin-top: 12px;
+  min-width: 130px;
+}
+
+/* Improved Daily Planner Cards */
+.routine-task-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+  margin: 16px 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(35, 48, 90, 0.05);
+}
+
+.routine-task-card h4 {
+  color: var(--dark);
+  font-size: 18px;
+  margin: 0;
+}
+
+.routine-task-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.routine-task-card label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+.routine-task-card label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.routine-task-card button {
+  width: auto;
+  min-width: 130px;
+}
+
+/* Answer-by-Answer Review */
+
+#answerReview {
+  margin-top: 25px;
+}
+
+#answerReview > h3 {
+  color: var(--dark);
+  margin-bottom: 18px;
+}
+
+.answer-review-card {
+  margin-bottom: 16px;
+  padding: 20px;
+  border-left: 4px solid var(--primary);
+  background: #f8f9ff;
+  border-radius: 12px;
+}
+
+.answer-review-card h4 {
+  color: var(--dark);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.answer-review-card p {
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+.answer-review-card strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--primary);
+}
+
+/* ===== AUTICARE MODERN UI THEME ===== */
+
+:root {
+  --primary: #367b83;
+  --primary-dark: #285e66;
+  --secondary: #e8f3f3;
+  --background: #f4f8fa;
+  --card: #ffffff;
+  --text: #263b46;
+  --muted: #687c86;
+  --border: #dce8eb;
+  --shadow: 0 5px 20px rgba(39, 76, 85, 0.08);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+}
+
+header {
+  background: linear-gradient(120deg, #285e66, #4c9296);
+  color: white;
+  padding: 22px 30px;
+}
+
+header h1 {
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 19px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background: #e6f0f1;
+  color: var(--primary-dark);
+}
+
+button.secondary:hover {
+  background: #d3e5e6;
+}
+
+main {
+  width: 92%;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+.card,
+.overview-card,
+.ml-dashboard,
+.recent-activity,
+.progress-summary,
+.weekly-progress {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card {
+  padding: 26px;
+  margin-bottom: 24px;
+}
+
+h1, h2, h3 {
+  color: var(--primary-dark);
+}
+
+.page-title {
+  margin-bottom: 20px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbdde1;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 15px;
+  background: #fbfdfd;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #a6d1d2;
+  border-color: var(--primary);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.overview-card {
+  padding: 22px;
+  transition: 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(39, 76, 85, 0.12);
+}
+
+.ml-dashboard {
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.ml-dashboard .overview-card {
+  background: #f8fbfc;
+  border: 1px solid var(--border);
+}
+
+.notice {
+  background: #fff8ed;
+  border-left: 4px solid #d5a45c;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 18px 0;
+  color: #654c2d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+th {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+section {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  nav {
+    gap: 6px;
+  }
+
+  nav button {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Fix AUTICARE logo visibility */
+
+header h1,
+header h2,
+header .logo {
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: 2px;
+  opacity: 1;
+}
+
+header {
+  background: linear-gradient(120deg, #285e66, #4c9296);
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">AUTICARE</div>
+ 
+<nav id="mainNav">
+  <button class="secondary" onclick="showSection('home')">Home</button>
+  <button onclick="showSection('login')">Login</button>
+  <button onclick="showSection('register')">Register</button>
+</nav>
+
+</header>
+
+<main>
+  <section id="ageGroupSelection">
+  <div class="card">
+    <h2>Choose Age Group</h2>
+    <p>Select the age group before starting the questionnaire.</p>
+
+    <label>
+      <input type="radio" name="ageGroup" value="child">
+      Child
+    </label>
+
+    <label>
+      <input type="radio" name="ageGroup" value="adolescent">
+      Teen
+    </label>
+
+    <label>
+      <input type="radio" name="ageGroup" value="adult">
+      Adult
+    </label>
+
+    <br><br>
+
+    <button onclick="continueToQuestionnaire()">
+      Continue
+    </button>
+  </div>
+</section>
+
+<section id="home" class="active">
+ <div class="hero">
+  <h1>Welcome to AUTICARE</h1>
+  <p>AI-Assisted Autism Screening and Personalized Support System. Explore educational questionnaires and practical support resources for children, adolescents and adults.</p>
+  <button onclick="showSection('register')">Get Started</button>
+  <button class="secondary" onclick="showSection('login')">Login</button>
+ </div>
+ <div class="grid">
+  <div class="feature"><div class="emoji">🧒</div><h3>Child Support</h3><p>Communication, learning, routines and sensory-friendly activities.</p></div>
+  <div class="feature"><div class="emoji">🧑‍🎓</div><h3>Adolescent Support</h3><p>Emotional wellbeing, social communication and education.</p></div>
+  <div class="feature"><div class="emoji">🧑</div><h3>Adult Support</h3><p>Daily living, workplace support and independence.</p></div>
+  <div class="feature"><div class="emoji">📋</div><h3>Questionnaires</h3><p>Age-group-specific educational questionnaires.</p></div>
+ </div>
+ <div class="notice">AUTICARE is an educational project prototype. Its custom questionnaires are not clinically validated and cannot diagnose autism or replace assessment by a qualified professional.</div>
+</section>
+
+<section id="register">
+ <div class="card">
+  <h2 class="page-title">Create Your Account</h2>
+  <form onsubmit="registerUser(event)">
+   <label>Full Name</label><input id="registerName" required>
+   <label>Email Address</label><input type="email" id="registerEmail" required>
+   <label>Password</label><input type="password" id="registerPassword" minlength="8" required>
+   <button type="submit">Register</button>
+   <p id="registerMessage"></p>
+  </form>
+ </div>
+</section>
+
+<section id="login">
+ <div class="card">
+  <h2 class="page-title">Login</h2>
+  <form onsubmit="loginUser(event)">
+   <label>Email Address</label><input type="email" id="loginEmail" required>
+   <label>Password</label><input type="password" id="loginPassword" required>
+   <button type="submit">Login</button>
+   <p id="loginMessage"></p>
+  </form>
+ </div>
+</section>
+
+<section id="dashboard">
+ <h2 class="page-title">Your Dashboard</h2>
+ <p class="muted">Manage profiles, questionnaires, history and support.</p>
+ <div class="grid">
+  <div class="feature"><div class="emoji">👤</div><h3>Profiles</h3><p>Create and manage screening profiles.</p><button onclick="showSection('profiles')">View Profiles</button></div>
+  <div class="feature"><div class="emoji">💜</div><h3>Support Hub</h3><p>Explore age-group-specific support ideas.</p><button onclick="openSupport()">Open Support Hub</button></div>
+  <div class="feature"><div class="emoji">📋</div><h3>Questionnaires</h3><p>Complete an educational questionnaire.</p><button onclick="showSection('profiles')">Start Questionnaire</button></div>
+  <div class="feature"><div class="emoji">📊</div><h3>History</h3><p>View previous submissions.</p><button onclick="showSection('profiles')">Choose Profile</button></div>
+ </div>
+ <div class="card">
+
+<div class="ml-dashboard">
+  <h2>🤖 AUTICARE ML Model Overview</h2>
+  <p>Experimental machine-learning models for different age groups.</p>
+
+  <div class="overview-grid">
+
+    <div class="overview-card">
+      <h3>👶 Child Model</h3>
+      <p>Algorithm: Logistic Regression</p>
+      <h2>100%</h2>
+      <p>Experimental Accuracy</p>
+      <span>Dataset-label classification only</span>
+    </div>
+
+    <div class="overview-card">
+      <h3>🧑 Teen Model</h3>
+      <p>Algorithm: Logistic Regression</p>
+      <h2>100%</h2>
+      <p>Experimental Accuracy</p>
+      <span>Dataset-label classification only</span>
+    </div>
+
+    <div class="overview-card">
+      <h3>🧑 Adult Model</h3>
+      <p>Algorithm: Logistic Regression</p>
+      <h2>100%</h2>
+      <p>Experimental Accuracy</p>
+      <span>Dataset-label classification only</span>
+    </div>
+
+  </div>
+
+  <p class="notice">
+    Important: These models classify labels in research datasets.
+    They are experimental, not clinically validated, and are not
+    connected to AUTICARE's live screening questionnaires.
+  </p>
+
+  <button onclick="showSection('mlEvaluation')">
+    View ML Model Evaluation
+  </button>
+</div>
+
+  <div class="dashboard-overview">
+
+  <h2>📊 My AUTICARE Overview</h2>
+
+  <div class="overview-grid">
+
+    <div class="overview-card">
+      <h3>💙</h3>
+      <p>Saved Support Plans</p>
+      <h2 id="totalSupportPlans">0</h2>
+    </div>
+
+    <div class="overview-card">
+      <h3>📅</h3>
+      <p>Daily Activities</p>
+      <h2 id="totalRoutineTasks">0</h2>
+    </div>
+
+    <div class="overview-card">
+      <h3>✅</h3>
+      <p>Completed Activities</p>
+      <h2 id="completedRoutineTasks">0</h2>
+    </div>
+
+    <div class="overview-card">
+      <h3>📈</h3>
+      <p>Progress Entries</p>
+      <h2 id="totalProgressEntries">0</h2>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="progress-summary">
+  <h2>📊 Daily Progress Summary</h2>
+
+  <div class="progress-chart">
+    <div class="progress-item">
+      <span>✅ Completed Activities</span>
+      <div class="progress-track">
+        <div id="completedBar" class="progress-fill completed-fill"></div>
+      </div>
+      <strong id="completedChartCount">0</strong>
+    </div>
+
+    <div class="progress-item">
+      <span>🕒 Pending Activities</span>
+      <div class="progress-track">
+        <div id="pendingBar" class="progress-fill pending-fill"></div>
+      </div>
+      <strong id="pendingChartCount">0</strong>
+    </div>
+  </div>
+</div>
+
+<div class="weekly-progress">
+  <h2>📅 Weekly Progress Report</h2>
+  <p>Your activity completion over the last 7 days.</p>
+
+  <div id="weeklyProgressChart"></div>
+
+  <div class="weekly-summary">
+    <h3>Weekly Summary</h3>
+    <p>Total Completed: <strong id="weeklyCompleted">0</strong></p>
+    <p>Completion Rate: <strong id="weeklyPercentage">0%</strong></p>
+  </div>
+</div>
+
+<div class="recent-activity">
+  <h2>🕒 Recent Activity</h2>
+  <div id="recentActivityList">
+    No recent activities yet.
+  </div>
+</div>
+  <h3>Welcome to AUTICARE</h3>
+  <p id="welcomeMessage">You are logged in.</p>
+  <button onclick="showSection('createProfile')">Create New Profile</button>
+  <button class="secondary" onclick="loadProfiles()">Refresh Profiles</button>
+  <button class="danger" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<section id="createProfile">
+ <div class="card">
+  <h2 class="page-title">Create Screening Profile</h2>
+  <form onsubmit="createProfile(event)">
+   <label>Profile Name</label><input id="profileName" required>
+   <label>Date of Birth</label><input type="date" id="profileDOB">
+   <button type="submit">Create Profile</button>
+   <button type="button" class="secondary" onclick="showSection('dashboard')">Cancel</button>
+   <p id="profileMessage"></p>
+  </form>
+ </div>
+</section>
+
+<section id="profiles">
+ <h2 class="page-title">Screening Profiles</h2>
+ <p class="muted">Choose a profile to start a questionnaire or view its history.</p>
+ <button onclick="showSection('createProfile')">+ Create Profile</button>
+ <button class="secondary" onclick="loadProfiles()">Refresh</button>
+ <button class="secondary" onclick="showSection('dashboard')">Dashboard</button>
+ <div id="profilesList">Loading profiles...</div>
+</section>
+
+<section id="screening">
+ <div class="card">
+  <h2 class="page-title" id="questionnaireTitle">Questionnaire</h2>
+  <p class="muted" id="questionnaireDescription"></p>
+  <div class="notice">These ten custom questions are educational prompts, not a validated autism screening instrument. There are no right or wrong answers. You may choose “Prefer not to answer”.</div>
+  <div id="screeningQuestions"></div>
+  <button id="submitAnswersButton" onclick="submitAnswers()">Submit Answers</button>
+  <p id="screeningMessage"></p>
+ </div>
+</section>
+
+
+
+<section id="results">
+ <div class="card">
+  <h2 class="page-title">Questionnaire Submission</h2>
+
+  <div id="submissionResult"></div>
+  <div id="answerReview"></div>
+
+  <div class="notice">
+   The demonstration score only summarizes the answers submitted.
+   It is not an autism likelihood, diagnosis, clinical score or
+   measure of support needs. The AI prediction feature is currently
+   unavailable while the model is being redesigned.
+  </div>
+
+  <div class="card">
+   <h3>📊 Understanding Your Result</h3>
+   <p>
+    This questionnaire records responses about different experiences.
+    The demonstration score is calculated from the answers provided.
+   </p>
+   <p>
+    It does not determine whether someone is autistic. Every person's
+    experiences and support needs are different.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>💡 Suggested Next Steps</h3>
+   <ul>
+    <li>Review the answers and discuss any concerns with a trusted person.</li>
+    <li>Consider speaking with a qualified healthcare professional
+        if you have questions about autism or development.</li>
+    <li>Explore personalized support suggestions based on individual
+        strengths, interests and preferences.</li>
+    <li>Use the daily routine planner and progress tracker to record
+        helpful activities.</li>
+   </ul>
+  </div>
+ 
+<div class="results-actions">
+
+ <button onclick="showSection('supportPlan')">
+  💙 Generate Personalized Support Plan
+ </button>
+
+ <button onclick="downloadScreeningReport()">
+  📄 Download Screening Report
+ </button>
+
+ <button onclick="showSection('evaluationGuidance')">
+  🩺 Professional Evaluation Guidance
+ </button>
+
+ <button onclick="showSection('findSupport')">
+  📍 Find Professional Support
+ </button>
+
+ <button class="secondary" onclick="showSection('dashboard')">
+  Return to Dashboard
+ </button>
+
+ <button onclick="showSection('profiles')">
+  View Profiles
+ </button>
+
+</div>
+
+</section>
+
+<section id="evaluationGuidance">
+ <div class="card">
+  <h2 class="page-title">🩺 Professional Evaluation Guidance</h2>
+
+  <p>
+   AUTICARE provides educational information only.
+   If you have questions about development, communication,
+   sensory experiences or everyday support, a qualified
+   professional can help you understand your concerns.
+  </p>
+
+  <div class="card">
+   <h3>1. When might you consider professional guidance?</h3>
+   <ul>
+    <li>You have ongoing questions about communication or development.</li>
+    <li>Everyday activities or changes are causing difficulty.</li>
+    <li>Sensory experiences are affecting comfort or participation.</li>
+    <li>You would like to understand individual strengths and support needs.</li>
+    <li>You want advice about educational, workplace or daily-life adjustments.</li>
+   </ul>
+  </div>
+
+  <div class="card">
+   <h3>2. Professionals who may help</h3>
+
+   <h4>Developmental Paediatrician / Paediatrician</h4>
+   <p>
+    Can review a child's development and coordinate further assessment.
+   </p>
+
+   <h4>Psychiatrist</h4>
+   <p>
+    Can conduct or coordinate mental health and developmental evaluations.
+   </p>
+
+   <h4>Clinical Psychologist</h4>
+   <p>
+    Can conduct appropriate psychological and behavioural assessments.
+   </p>
+
+   <h4>Speech and Language Therapist</h4>
+   <p>
+    Can assess communication and language needs.
+   </p>
+
+   <h4>Occupational Therapist</h4>
+   <p>
+    Can help with daily activities, sensory preferences and functional skills.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>3. What should you prepare?</h3>
+   <ul>
+    <li>Write down your questions and concerns.</li>
+    <li>Note examples from everyday life.</li>
+    <li>Bring relevant developmental, medical or school records if available.</li>
+    <li>List activities, environments and adjustments that help.</li>
+    <li>Prepare questions you would like to ask the professional.</li>
+   </ul>
+  </div>
+
+  <div class="card">
+   <h3>4. Finding support in India</h3>
+   <p>
+    You can begin by contacting a registered healthcare provider
+    or a hospital with developmental or mental health services.
+   </p>
+   <p>
+    For clinical psychologists and rehabilitation professionals,
+    you can check relevant professional registration through
+    the Rehabilitation Council of India.
+   </p>
+   <p>
+    Choose qualified professionals and avoid services promising
+    a guaranteed autism cure.
+   </p>
+  </div>
+
+  <div class="notice">
+   Important: This guidance does not diagnose autism or replace
+   a professional evaluation. AUTICARE's questionnaire and
+   demonstration score are not clinically validated diagnostic tools.
+  </div>
+
+  <button onclick="showSection('results')">
+   Back to Questionnaire Results
+  </button>
+  <button onclick="showSection('findSupport')">
+ 📍 Find Professional Support
+</button>
+
+  <button class="secondary" onclick="showSection('dashboard')">
+   Return to Dashboard
+  </button>
+ </div>
+</section>
+
+<section id="findSupport">
+ <div class="card">
+  <h2 class="page-title">📍 Find Professional Support</h2>
+
+  <p>
+   Explore professional support services and resources.
+   These listings are examples, not endorsements or guaranteed
+   recommendations.
+  </p>
+
+  <div class="card">
+   <h3>1. Child Development Centres in Bengaluru</h3>
+
+   <h4>Centre for Child Development and Disabilities (CCDD)</h4>
+   <p>
+    A multidisciplinary centre offering child development
+    assessment and related support services.
+   </p>
+   <p>
+    <strong>Address:</strong> No. 6, Chitrapur Bhavan,
+    8th Main, 15th Cross, Malleswaram,
+    Bengaluru – 560055.
+   </p>
+   <p><strong>Phone:</strong> +91 80 4120 5034</p>
+
+   <hr>
+
+   <h4>DYU Child Development Centre</h4>
+   <p>
+    A child development centre offering assessment and
+    multidisciplinary developmental support for children
+    and adolescents.
+   </p>
+   <p>
+    <strong>Address:</strong> 098, 14th Main Road,
+    Sector 3, HSR Layout, Bengaluru – 560102.
+   </p>
+   <p><strong>Phone:</strong> +91 91872 33843</p>
+  </div>
+
+  <div class="card">
+   <h3>2. Check Professional Registration</h3>
+   <p>
+    Before choosing a rehabilitation professional,
+    check their relevant qualifications and registration.
+   </p>
+   <p>
+    The Rehabilitation Council of India maintains a
+    Central Rehabilitation Register for recognised
+    rehabilitation professionals.
+   </p>
+   <a href="https://rehabcouncil.nic.in/categories-u-s-19/"
+      target="_blank" rel="noopener noreferrer">
+    Visit Rehabilitation Council of India
+   </a>
+  </div>
+
+  <div class="card">
+   <h3>3. Support for Teenagers and Adults</h3>
+   <p>
+    Teenagers and adults can contact qualified clinical
+    psychologists, psychiatrists or other appropriate
+    healthcare professionals.
+   </p>
+   <p>
+    Confirm that the professional provides services
+    for the relevant age group before booking.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3>4. Before Visiting a Centre</h3>
+   <ul>
+    <li>Call to confirm current services and appointment availability.</li>
+    <li>Ask whether developmental assessments are provided.</li>
+    <li>Confirm the professional's qualifications and registration.</li>
+    <li>Ask about consultation fees and required documents.</li>
+    <li>Check whether the centre supports your age group.</li>
+   </ul>
+  </div>
+
+  <div class="notice">
+   Important: These listings are provided for educational
+   purposes. AUTICARE does not verify individual suitability,
+   endorse providers or guarantee service availability.
+   Always confirm details directly with the provider.
+  </div>
+
+  <button onclick="showSection('evaluationGuidance')">
+   Back to Evaluation Guidance
+  </button>
+
+  <button class="secondary" onclick="showSection('dashboard')">
+   Return to Dashboard
+  </button>
+ </div>
+</section>
+
+
+
+
+<section id="history">
+ <div class="card">
+  <h2 class="page-title">Screening History</h2>
+  <p id="historyProfileName" class="muted"></p>
+  <div class="history-summary">
+   <div class="summary-box"><span>Total Screenings</span><strong id="historyTotal">0</strong></div>
+  </div>
+
+  <button class="danger" onclick="clearScreeningHistory()">Clear History</button>
+
+  <div id="historyList">Loading history...</div>
+  <button class="secondary" onclick="showSection('profiles')">Back to Profiles</button>
+ </div>
+</section>
+
+<section id="historyDetails">
+ <div class="card">
+  <h2 class="page-title">Screening Details</h2>
+  <div id="historyDetailsContent">Loading details...</div>
+  <button class="secondary" onclick="backToHistory()">Back to History</button>
+ </div>
+</section>
+
+<section id="support">
+ <div class="support-header">
+  <h2 class="page-title">Personalized Support Hub 💜</h2>
+  <p>Explore practical ideas based on age group and areas of support. Choose activities that match the person's preferences, strengths and individual needs.</p>
+ </div>
+ <div class="card">
+  <h3>Select Age Group</h3>
+  <select id="supportAgeGroup" onchange="updateSupport()">
+   <option value="child">Children</option>
+   <option value="adolescent">Adolescents</option>
+   <option value="adult">Adults</option>
+  </select>
+  <h3>Choose an Area of Support</h3>
+  <select id="supportCategory" onchange="updateSupport()">
+   <option value="all">All Support Areas</option>
+   <option value="communication">Communication</option>
+   <option value="routine">Daily Routines</option>
+   <option value="sensory">Sensory Support</option>
+   <option value="social">Social Interaction</option>
+   <option value="learning">Learning and Education</option>
+   <option value="emotional">Emotional Wellbeing</option>
+   <option value="independence">Independence and Daily Living</option>
+  </select>
+  <button onclick="updateSupport()">Show Recommendations</button>
+ </div>
+ <div id="supportRecommendations"></div>
+ <div class="card">
+  <h3>My Support Activity Checklist</h3>
+  <p class="muted">This checklist is temporary and is not saved to your account.</p>
+  <label class="check-row"><input type="checkbox"> Choose one activity that feels comfortable.</label>
+  <label class="check-row"><input type="checkbox"> Try the activity at a comfortable pace.</label>
+  <label class="check-row"><input type="checkbox"> Notice what worked well.</label>
+  <label class="check-row"><input type="checkbox"> Adjust the activity based on individual preferences.</label>
+ </div>
+ <div class="notice">These are general educational ideas, not individualized clinical treatment. Respect communication preferences, sensory needs, consent and autonomy.</div>
+ <button class="secondary" onclick="showSection('dashboard')">Back to Dashboard</button>
+</section>
+
+<section id="supportPlan">
+ <div class="card">
+  <h2 class="page-title">💙 My Personalized Support Plan</h2>
+
+  <p>
+   Create a support plan based on individual preferences,
+   strengths and everyday support needs.
+  </p>
+
+  <div class="notice">
+   This plan provides educational suggestions.
+   It is not a diagnosis or clinical treatment.
+  </div>
+
+  <h3>Select Support Areas</h3>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="communication">
+   Communication
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="sensory">
+   Sensory Comfort
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="routine">
+   Daily Routines
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="social">
+   Social Situations
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="emotional">
+   Emotional Wellbeing
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="learning">
+   Learning and Education
+  </label>
+
+  <label class="check-row">
+   <input type="checkbox" class="plan-area" value="independence">
+   Independence and Daily Living
+  </label>
+
+  <h3>Personal Interests and Strengths</h3>
+
+  <textarea id="planStrengths"
+   placeholder="Example: Drawing, music, reading, computers..."></textarea>
+
+  <h3>What Helps You Feel Comfortable?</h3>
+
+  <textarea id="planPreferences"
+   placeholder="Example: Quiet surroundings, written instructions..."></textarea>
+
+  <button onclick="generatePersonalizedSupportPlan()">
+   Generate My Support Plan
+  </button>
+
+  <div id="personalizedPlanResults"></div>
+
+<button id="savePlanButton"
+        class="hidden"
+        onclick="savePersonalizedSupportPlan()">
+  💾 Save My Support Plan
+</button>
+
+<p id="savePlanMessage" class="success"></p>
+  <button class="secondary"
+   onclick="showSection('results')">
+   Back to Results
+  </button>
+ </div>
+</section>
+<section id="savedPlans">
+  <div class="card">
+    <h2 class="page-title">💙 My Saved Support Plans</h2>
+
+    <p>View and manage your previously saved support plans.</p>
+
+    <div id="savedPlansList"></div>
+
+    <button class="secondary" onclick="showSection('supportPlan')">
+      Back to Support Plan
+    </button>
+  </div>
+</section>
+<section id="routinePlanner">
+  <div class="card">
+
+    <h2 class="page-title">📅 Smart Daily Routine Planner</h2>
+
+    <p>
+      Create a personalized daily routine with activities,
+      preferred times and helpful reminders.
+    </p>
+
+    <div class="notice">
+      You can customize your routine according to your
+      preferences and everyday needs.
+    </div>
+    <h3>Choose Age Group</h3>
+
+<select id="routineAgeGroup">
+  <option value="child">Child</option>
+  <option value="adolescent">Adolescent</option>
+  <option value="adult">Adult</option>
+</select>
+<h3>Suggested Activities</h3>
+
+<p>Choose activities that suit your age group and personal preferences.</p>
+
+<button onclick="loadSuggestedRoutineActivities()">
+  ✨ Show Suggested Activities
+</button>
+
+<div id="suggestedRoutineActivities"></div>
+
+    <h3>Add a Daily Activity</h3>
+
+    <label for="routineTask">Activity Name</label>
+    <input
+      type="text"
+      id="routineTask"
+      placeholder="Example: Morning exercise"
+    >
+
+    <label for="routineTime">Preferred Time</label>
+    <input type="time" id="routineTime">
+
+    <label for="routinePeriod">Daily Period</label>
+    <select id="routinePeriod">
+      <option value="Morning">Morning</option>
+      <option value="Afternoon">Afternoon</option>
+      <option value="Evening">Evening</option>
+      <option value="Night">Night</option>
+    </select>
+
+    <button onclick="addRoutineTask()">
+      ➕ Add Activity
+    </button>
+    <button onclick="enableRoutineReminders()">
+  🔔 Enable Daily Reminders
+</button>
+
+<p id="routineReminderMessage" class="success"></p>
+
+    <h3>My Daily Schedule</h3>
+
+    <div id="routineTaskList"></div>
+
+    <button class="secondary"
+      onclick="showSection('dashboard')">
+      Back
+    </button>
+
+  </div>
+</section>
+<section id="progressTracker">
+  <div class="card">
+
+    <h2 class="page-title">📈 Personal Progress Tracker</h2>
+
+    <p>
+      Record your experiences with different support strategies
+      and reflect on what works well for you.
+    </p>
+
+    <div class="notice">
+      Everyone's experiences are different. There is no right or wrong progress.
+    </div>
+
+    <h3>Record a Support Strategy</h3>
+
+    <label for="progressStrategy">Which strategy did you try?</label>
+    <input
+      type="text"
+      id="progressStrategy"
+      placeholder="Example: Using a visual daily schedule"
+    >
+
+    <label for="progressResult">Did it help?</label>
+    <select id="progressResult">
+      <option value="Helped">Yes, it helped</option>
+      <option value="Helped a little">It helped a little</option>
+      <option value="Did not help">It did not help</option>
+      <option value="Not sure">Not sure yet</option>
+    </select>
+
+    <label for="progressChanges">What would you like to change?</label>
+    <textarea
+      id="progressChanges"
+      placeholder="Describe what you would like to try differently..."
+    ></textarea>
+
+    <button onclick="saveProgressEntry()">
+      💾 Save Progress Entry
+    </button>
+
+    <p id="progressMessage" class="success"></p>
+
+    <h3>My Progress History</h3>
+
+    <div id="progressHistory"></div>
+
+    <button class="secondary" onclick="showSection('dashboard')">
+      Back to Login 
+    </button>
+
+  </div>
+</section>
+
+
+<section id="mlEvaluation">
+  <div class="card">
+
+    <h2 class="page-title">🤖 AUTICARE ML Model Evaluation</h2>
+
+    <p>
+      Experimental machine-learning classification results
+      for Child, Teen and Adult datasets.
+    </p>
+
+    <div class="notice">
+      Important: These models classify dataset labels only.
+      They are experimental, not clinically validated, and
+      cannot diagnose autism. They are not connected to the
+      live AUTICARE screening questionnaires.
+    </div>
+
+    <h3>👶 Child Dataset</h3>
+    <p>Original records: 498 | Unique patterns: 154</p>
+    <p>Training: 123 | Testing: 31</p>
+    <p>Method: GroupShuffleSplit</p>
+
+    <table>
+      <tr>
+        <th>Algorithm</th>
+        <th>Accuracy</th>
+        <th>Precision</th>
+        <th>Recall</th>
+        <th>F1</th>
+      </tr>
+      <tr>
+        <td>Logistic Regression</td>
+        <td>100%</td><td>100%</td><td>100%</td><td>100%</td>
+      </tr>
+      <tr>
+        <td>Decision Tree</td>
+        <td>74.19%</td><td>60%</td><td>81.82%</td><td>69.23%</td>
+      </tr>
+      <tr>
+        <td>Random Forest</td>
+        <td>90.32%</td><td>83.33%</td><td>90.91%</td><td>86.96%</td>
+      </tr>
+      <tr>
+        <td>Support Vector Machine</td>
+        <td>96.77%</td><td>100%</td><td>90.91%</td><td>95.24%</td>
+      </tr>
+    </table>
+
+    <p><strong>Selected model:</strong> Logistic Regression</p>
+
+    <hr>
+
+    <h3>🧑 Teen Dataset</h3>
+    <p>Original records: 711 | Training: 244 | Testing: 61</p>
+
+    <table>
+      <tr>
+        <th>Algorithm</th>
+        <th>Accuracy</th>
+        <th>Precision</th>
+        <th>Recall</th>
+        <th>F1</th>
+      </tr>
+      <tr>
+        <td>Logistic Regression</td>
+        <td>100%</td><td>100%</td><td>100%</td><td>100%</td>
+      </tr>
+      <tr>
+        <td>Random Forest</td>
+        <td>88.52%</td><td>80.95%</td><td>85%</td><td>82.93%</td>
+      </tr>
+    </table>
+
+    <p><strong>Selected model:</strong> Logistic Regression</p>
+
+    <hr>
+
+    <h3>🧑 Adult Dataset</h3>
+    <p>Original records: 3205 | Training: 528 | Testing: 132</p>
+
+    <table>
+      <tr>
+        <th>Algorithm</th>
+        <th>Accuracy</th>
+        <th>Precision</th>
+        <th>Recall</th>
+        <th>F1</th>
+      </tr>
+      <tr>
+        <td>Logistic Regression</td>
+        <td>100%</td><td>100%</td><td>100%</td><td>100%</td>
+      </tr>
+      <tr>
+        <td>Random Forest</td>
+        <td>79.55%</td><td>51.61%</td><td>57.14%</td><td>54.24%</td>
+      </tr>
+    </table>
+
+    <p><strong>Selected model:</strong> Logistic Regression</p>
+
+    <hr>
+
+    <h3>⚠️ Research Limitations</h3>
+    <ul>
+      <li>The datasets are not clinically validated screening instruments.</li>
+      <li>Dataset labels are perfectly separated by the A1–A10 answer total.</li>
+      <li>The reported accuracy reflects dataset-label classification, not diagnostic accuracy.</li>
+      <li>The three experimental models are not integrated with the live questionnaire.</li>
+      <li>Clinical assessment must be performed by qualified professionals.</li>
+    </ul>
+
+    <button class="secondary" onclick="showSection('dashboard')">
+      Back to Dashboard
+    </button>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>AUTICARE</strong>
+ <p>AI-Assisted Autism Screening and Personalized Support System</p>
+ <p>Educational project prototype | Not a diagnostic tool</p>
+</footer>
+
+<script>
+const API = "http://127.0.0.1:5000";
+let token = "";
+let currentProfileId = null;
+let pendingScreeningProfileId = null;
+let currentScreeningId = null;
+let currentScreeningAgeGroup = null;
+let historyProfileId = null;
+let currentScreeningAnswers = [];
+
+const questionnaireData = {
+ child: [
+  "Does the person have preferred ways of communicating their needs, thoughts or feelings?",
+  "Does the person find visual instructions or demonstrations helpful?",
+  "Does the person have particular interests or activities they enjoy?",
+  "Does the person prefer knowing what will happen next in daily activities?",
+  "Can unexpected changes to plans sometimes feel difficult?",
+  "Are there sounds, lights, textures or other sensations that feel uncomfortable?",
+  "Does the person prefer certain environments for relaxing or concentrating?",
+  "Does the person enjoy spending time with others in some situations?",
+  "Does the person benefit from extra time to understand or respond to questions?",
+  "Are there particular activities or adjustments that help the person feel comfortable and supported?"
+ ],
+
+ adolescent: [
+  "Do you find it easier to communicate through speaking, writing, messaging or another method?",
+  "Do you find it helpful when teachers explain schoolwork using clear, step-by-step instructions?",
+  "Do you have hobbies or interests that you enjoy exploring in depth?",
+  "Do planners or schedules help you manage homework, school activities and personal responsibilities?",
+  "Do unexpected changes to school plans or social activities sometimes cause stress?",
+  "Do crowded classrooms, noisy corridors or bright lights sometimes feel overwhelming?",
+  "Do you need time alone or quiet breaks after busy school or social activities?",
+  "Do you find it easier to connect with people who share your interests?",
+  "Do you sometimes find it difficult to understand indirect language, jokes or unspoken social expectations?",
+  "Would adjustments at school or home help you feel more comfortable and included?"
+ ],
+
+ adult: [
+  "Do you have preferred ways of communicating with colleagues, friends or family?",
+  "Do written instructions help you understand work or everyday responsibilities?",
+  "Do you have particular interests that you enjoy pursuing regularly?",
+  "Do calendars, reminders or structured routines help you manage daily responsibilities?",
+  "Do unexpected changes at work or home sometimes cause stress?",
+  "Do busy workplaces, bright lighting or background noise sometimes feel uncomfortable?",
+  "Do you benefit from breaks during demanding work or social activities?",
+  "Do you prefer particular ways of building and maintaining friendships or relationships?",
+  "Do you sometimes find indirect communication or unspoken expectations difficult to interpret?",
+  "Would adjustments at work or home help you feel more comfortable and independent?"
+ ]
+};
+
+const questionExplanations = {
+ child: [
+  "Explores the person's preferred ways of expressing needs, thoughts and feelings. Different communication methods are equally valid.",
+  "Explores whether pictures, visual examples or demonstrations make instructions easier to understand.",
+  "Explores activities and interests that the person enjoys. These interests can be useful when planning enjoyable activities.",
+  "Explores whether knowing the daily schedule in advance helps the person feel prepared and comfortable.",
+  "Explores how the person experiences unexpected changes. Some people prefer advance notice or preparation.",
+  "Explores sensory preferences, such as reactions to sounds, lights, textures or other sensations.",
+  "Explores which surroundings help the person relax, concentrate or feel comfortable.",
+  "Explores the person's experiences of spending time with others. Social preferences can vary across situations.",
+  "Explores whether additional time helps the person understand questions and prepare a response.",
+  "Explores which activities, adjustments or forms of support help the person feel comfortable."
+ ],
+
+ adolescent: [
+  "Explores preferred communication methods, such as speaking, writing or messaging. Different methods can work well in different situations.",
+  "Explores whether clear, step-by-step explanations make schoolwork easier to understand and complete.",
+  "Explores hobbies and interests that the person enjoys. Interests can support learning, enjoyment and confidence.",
+  "Explores whether planners and schedules help organise schoolwork, activities and everyday responsibilities.",
+  "Explores experiences of unexpected changes and whether advance notice or preparation would be helpful.",
+  "Explores comfort with sensory environments, including crowded places, noise and bright lighting.",
+  "Explores whether quiet time or breaks help the person feel comfortable after busy activities.",
+  "Explores whether shared interests make social connections easier or more enjoyable.",
+  "Explores experiences of understanding indirect language, humour and social expectations. These can differ between people and situations.",
+  "Explores whether changes or adjustments at school or home could improve comfort, participation and inclusion."
+ ],
+
+ adult: [
+  "Explores preferred communication methods in professional and personal relationships. Different methods may suit different situations.",
+  "Explores whether written instructions make work and everyday responsibilities easier to understand.",
+  "Explores personal interests and activities that provide enjoyment, motivation or relaxation.",
+  "Explores whether calendars, reminders and routines help organise everyday responsibilities.",
+  "Explores experiences of unexpected changes at work or home and whether preparation would make them easier to manage.",
+  "Explores comfort with sensory environments, such as background noise, bright lighting and busy workplaces.",
+  "Explores whether taking breaks helps maintain comfort and manage demanding activities.",
+  "Explores preferred ways of developing and maintaining friendships and relationships.",
+  "Explores experiences of interpreting indirect communication and unspoken expectations in different situations.",
+  "Explores whether workplace or home adjustments could improve comfort, accessibility and independence."
+ ]
+};
+
+function showSection(id) {
+  document.querySelectorAll("main section").forEach(s =>
+    s.classList.remove("active")
+  );
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (id === "profiles") {
+    loadProfiles();
+  }
+
+  if (id === "support") {
+    updateSupport();
+  }
+
+  if (id === "dashboard") {
+    updateDashboardOverview();
+    loadRecentActivity();
+    updateProgressChart();
+    updateWeeklyProgress();
+  }
+}
+
+function backFromMLEvaluation() {
+    const dashboardButton = document.querySelector(
+    '#mainNav button[onclick*="dashboard"]'
+  );
+
+  if (dashboardButton) {
+    showSection("dashboard");
+  } else {
+    showSection("login");
+  }
+}
+
+
+async function apiRequest(endpoint, method="GET", data=null) {
+ const headers = {"Content-Type":"application/json"};
+ if (token) headers.Authorization = "Bearer " + token;
+ const options = {method,headers};
+ if (data !== null) options.body = JSON.stringify(data);
+ const response = await fetch(API + endpoint, options);
+ let result = {};
+ try { result = await response.json(); } catch {}
+ if (!response.ok) {
+  throw new Error(result.message || result.error || "Request failed: " + response.status);
+ }
+ return result;
+}
+
+async function registerUser(event) {
+ event.preventDefault();
+ const message = document.getElementById("registerMessage");
+ message.textContent = "Creating account...";
+ try {
+  const result = await apiRequest("/api/register","POST",{
+   name:document.getElementById("registerName").value.trim(),
+   email:document.getElementById("registerEmail").value.trim(),
+   password:document.getElementById("registerPassword").value
+  });
+  message.className = "success";
+  message.textContent = result.message || "Registration successful. Please log in.";
+  event.target.reset();
+ } catch(error) {
+  message.className = "error";
+  message.textContent = error.message;
+ }
+}
+
+async function loginUser(event) {
+ event.preventDefault();
+ const message = document.getElementById("loginMessage");
+ message.textContent = "Logging in...";
+ try {
+  const result = await apiRequest("/api/login","POST",{
+   email:document.getElementById("loginEmail").value.trim(),
+   password:document.getElementById("loginPassword").value
+  });
+  token = result.access_token;
+  if (!token) throw new Error("No access token was returned.");
+  document.getElementById("welcomeMessage").textContent =
+   "Welcome, " + (result.user?.name || "User") + "! Your dashboard is ready.";
+  document.getElementById("mainNav").innerHTML = `
+   <button class="secondary" onclick="showSection('dashboard')">Dashboard</button>
+   <button class="secondary" onclick="openSupport()">Support Hub</button>
+   <button class="secondary" onclick="showSection('routinePlanner'); loadRoutineTasks()">📅 Daily Planner</button>
+   <button class="secondary" onclick="showSection('progressTracker'); loadProgressHistory()">📈 Progress Tracker</button>
+   <button onclick="showSection('savedPlans'); loadSavedSupportPlans();">
+  My Saved Plans
+</button>
+   <button class="danger" onclick="logout()">Logout</button>`;
+  event.target.reset();
+  showSection("dashboard");
+  await loadProfiles();
+ } catch(error) {
+  message.className = "error";
+  message.textContent = error.message;
+ }
+}
+
+function logout() {
+ token = "";
+ currentProfileId = null;
+ currentScreeningId = null;
+ currentScreeningAgeGroup = null;
+ historyProfileId = null;
+ document.getElementById("mainNav").innerHTML = `
+  <button class="secondary" onclick="showSection('home')">Home</button>
+  <button onclick="showSection('login')">Login</button>
+  <button onclick="showSection('register')">Register</button>`;
+ showSection("home");
+}
+
+async function createProfile(event) {
+ event.preventDefault();
+ const message = document.getElementById("profileMessage");
+ message.textContent = "Creating profile...";
+ try {
+  const result = await apiRequest("/api/profiles","POST",{
+   name:document.getElementById("profileName").value.trim(),
+   date_of_birth:document.getElementById("profileDOB").value || null
+  });
+  message.className = "success";
+  message.textContent = result.message || "Profile created successfully.";
+  event.target.reset();
+  await loadProfiles();
+  showSection("profiles");
+ } catch(error) {
+  message.className = "error";
+  message.textContent = error.message;
+ }
+}
+
+async function loadProfiles() {
+ if (!token) return;
+ const container = document.getElementById("profilesList");
+ container.textContent = "Loading profiles...";
+ try {
+  const result = await apiRequest("/api/profiles");
+  const profiles = result.profiles || [];
+  container.innerHTML = "";
+  if (!profiles.length) {
+   container.innerHTML = `<div class="card"><p>No profiles found.</p><button onclick="showSection('createProfile')">Create Your First Profile</button></div>`;
+   return;
+  }
+  profiles.forEach(profile => {
+   const item = document.createElement("div");
+   item.className = "profile-item";
+   const heading = document.createElement("h3");
+   heading.textContent = profile.name || "Unnamed Profile";
+   const id = document.createElement("p");
+   id.className = "muted";
+   id.textContent = "Profile ID: " + profile.id;
+   const dob = document.createElement("p");
+   dob.className = "muted";
+   dob.textContent = "Date of Birth: " + (profile.date_of_birth || "Not provided");
+   const actions = document.createElement("div");
+   actions.className = "profile-actions";
+   const start = document.createElement("button");
+   start.textContent = "Start Questionnaire";
+   start.onclick = () => startScreening(profile.id);
+   const support = document.createElement("button");
+   support.className = "secondary";
+   support.textContent = "Support Hub";
+   support.onclick = openSupport;
+   const history = document.createElement("button");
+   history.className = "secondary";
+   history.textContent = "Screening History";
+   history.onclick = () => loadScreeningHistory(profile.id);
+   actions.append(start,support,history);
+   item.append(heading,id,dob,actions);
+   container.appendChild(item);
+  });
+ } catch(error) {
+  container.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "error";
+  p.textContent = error.message;
+  container.appendChild(p);
+ }
+}
+function startScreening(profileId) {
+  pendingScreeningProfileId = profileId;
+
+  // Clear any previously selected age group.
+  document.querySelectorAll('input[name="ageGroup"]').forEach(radio => {
+    radio.checked = false;
+  });
+
+  showSection("ageGroupSelection");
+}
+async function continueToQuestionnaire() {
+  const selectedAgeGroup = document.querySelector(
+    'input[name="ageGroup"]:checked'
+  );
+
+  if (!selectedAgeGroup) {
+    alert("Please select an age group.");
+    return;
+  }
+
+  const ageGroup = selectedAgeGroup.value;
+
+  currentProfileId = pendingScreeningProfileId;
+  currentScreeningAgeGroup = ageGroup;
+
+  try {
+    const result = await apiRequest(
+      "/api/screenings",
+      "POST",
+      {
+        profile_id: currentProfileId,
+        age_group: ageGroup,
+        questionnaire_type: ageGroup + "_questionnaire"
+      }
+    );
+
+    currentScreeningId =
+      result.screening_id || result.id || result.screening?.id;
+
+    if (!currentScreeningId) {
+      throw new Error("Screening ID was not returned.");
+    }
+
+    showQuestions();
+    showSection("screening");
+
+  } catch (error) {
+    alert("Could not start questionnaire: " + error.message);
+  }
+}
+
+function showQuestions() {
+  const questions = questionnaireData[currentScreeningAgeGroup];
+  const container = document.getElementById("screeningQuestions");
+  container.innerHTML = "";
+
+  const ageGroupLabels = {
+    child: "Child",
+    adolescent: "Teen",
+    adult: "Adult"
+  };
+
+  document.getElementById("questionnaireTitle").textContent =
+    ageGroupLabels[currentScreeningAgeGroup] + " Questionnaire";
+
+  document.getElementById("questionnaireDescription").textContent =
+    "Please choose the response that best reflects the person's experience.";
+
+  questions.forEach((question, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "question";
+
+    const label = document.createElement("label");
+    label.textContent = (index + 1) + ". " + question;
+
+    const select = document.createElement("select");
+    select.id = "answer" + (index + 1);
+
+    select.innerHTML = `
+      <option value="">Choose an answer</option>
+      <option value="Yes">Yes</option>
+      <option value="Sometimes">Sometimes</option>
+      <option value="No">No</option>
+      <option value="Prefer not to answer">Prefer not to answer</option>
+    `;
+
+    wrapper.append(label, select);
+    container.appendChild(wrapper);
+  });
+
+  document.getElementById("screeningMessage").textContent = "";
+}
+
+
+
+async function submitAnswers() {
+ const button = document.getElementById("submitAnswersButton");
+ const message = document.getElementById("screeningMessage");
+ const questions = questionnaireData[currentScreeningAgeGroup];
+ const explanations = questionExplanations[currentScreeningAgeGroup];
+ const answers = [];
+
+ for (let i = 0; i < questions.length; i++) {
+  const answer = document.getElementById("answer" + (i + 1)).value;
+
+  if (!answer) {
+   message.className = "error";
+   message.textContent = "Please select an answer for every question.";
+   return;
+  }
+
+  answers.push({
+   question_number: i + 1,
+   question_text: questions[i],
+   answer
+  });
+ }
+
+ button.disabled = true;
+ message.textContent = "Submitting answers...";
+
+ try {
+  const result = await apiRequest(
+   "/api/screenings/" + currentScreeningId + "/answers",
+   "POST",
+   { answers }
+  );
+
+  currentScreeningAnswers = answers;
+
+  const score = result.screening_score;
+  const outOf = result.score_out_of;
+
+  const scoreText = score === null || score === undefined
+   ? "Not calculated (all answers were excluded)"
+   : score + " / " + outOf;
+
+  document.getElementById("submissionResult").innerHTML = `
+   <div class="result-box">
+    <h3>Questionnaire Submitted Successfully</h3>
+    <p>Screening ID: ${escapeHTML(currentScreeningId)}</p>
+    <p>Age Group: ${escapeHTML(currentScreeningAgeGroup)}</p>
+    <p>Demonstration Score: ${escapeHTML(scoreText)}</p>
+    <p>Answered questions counted: ${escapeHTML(result.answered_questions ?? outOf ?? 0)}</p>
+    <p>Prefer not to answer: ${escapeHTML(result.excluded_questions ?? 0)}</p>
+    <p>Status: ${escapeHTML(result.screening_result || "Submitted")}</p>
+   </div>`;
+
+  // Display each question, answer and explanation.
+  const reviewContainer = document.getElementById("answerReview");
+
+  reviewContainer.innerHTML = "";
+
+  const reviewHeading = document.createElement("h3");
+  reviewHeading.textContent = "📝 Your Answer-by-Answer Review";
+  reviewContainer.appendChild(reviewHeading);
+
+  answers.forEach((item, index) => {
+   const card = document.createElement("div");
+   card.className = "card answer-review-card";
+
+   const question = document.createElement("h4");
+   question.textContent =
+    (index + 1) + ". " + item.question_text;
+
+   const answer = document.createElement("p");
+   answer.textContent = "Your answer: " + item.answer;
+
+   const explanationTitle = document.createElement("strong");
+   explanationTitle.textContent = "What this question explores:";
+
+   const explanation = document.createElement("p");
+   explanation.textContent = explanations[index];
+
+   card.append(
+    question,
+    answer,
+    explanationTitle,
+    explanation
+   );
+
+   reviewContainer.appendChild(card);
+  });
+
+  showSection("results");
+
+ } catch (error) {
+  message.className = "error";
+  message.textContent = error.message;
+
+ } finally {
+  button.disabled = false;
+ }
+}
+
+
+function downloadScreeningReport() {
+ if (!currentScreeningAnswers || currentScreeningAnswers.length !== 10) {
+  alert("Please complete and submit a questionnaire before generating the report.");
+  return;
+ }
+
+ const ageGroupLabels = {
+  child: "Child",
+  adolescent: "Teen",
+  adult: "Adult"
+ };
+
+ const explanations = questionExplanations[currentScreeningAgeGroup];
+
+ if (!explanations) {
+  alert("Question explanations are unavailable.");
+  return;
+ }
+
+ const reportWindow = window.open("", "_blank");
+
+ if (!reportWindow) {
+  alert("Please allow pop-ups for AUTICARE to generate your report.");
+  return;
+ }
+
+ const submissionSummary = document.getElementById("submissionResult").innerText;
+
+ const answerRows = currentScreeningAnswers.map((item, index) => `
+  <div class="question-card">
+   <h3>${index + 1}. ${escapeHTML(item.question_text)}</h3>
+   <p><strong>Selected answer:</strong> ${escapeHTML(item.answer)}</p>
+   <p><strong>Explanation:</strong> ${escapeHTML(explanations[index])}</p>
+  </div>
+ `).join("");
+
+ const reportHTML = `
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTICARE Screening Report</title>
+
+  <style>
+   body {
+    font-family: Arial, sans-serif;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #333;
+    line-height: 1.6;
+   }
+
+   h1, h2 {
+    color: #394b80;
+   }
+
+   .header {
+    text-align: center;
+    border-bottom: 2px solid #394b80;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+   }
+
+   .summary, .question-card, .disclaimer {
+    background: #f5f6fc;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+   }
+
+   .question-card {
+    border-left: 4px solid #6478bd;
+    page-break-inside: avoid;
+   }
+
+   .disclaimer {
+    background: #fff5e6;
+   }
+
+   .print-button {
+    background: #394b80;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+   }
+
+   @media print {
+    body {
+     margin: 10px;
+     padding: 0;
+    }
+
+    .print-button {
+     display: none;
+    }
+   }
+
+/* Results Page Button Layout */
+
+.results-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.results-actions button {
+  width: 100%;
+  min-height: 55px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  text-align: center;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .results-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ml-dashboard {
+  background: #ffffff;
+  padding: 25px;
+  margin: 25px 0;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ml-dashboard h2 {
+  color: #315b83;
+  margin-bottom: 10px;
+}
+
+.ml-dashboard .overview-grid {
+  margin-top: 20px;
+}
+
+.ml-dashboard .overview-card {
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #dce7f0;
+  border-radius: 12px;
+}
+
+.ml-dashboard .overview-card h2 {
+  font-size: 30px;
+  color: #26866b;
+  margin: 12px 0;
+}
+
+.ml-dashboard .overview-card span {
+  display: block;
+  font-size: 12px;
+  color: #777777;
+  margin-top: 8px;
+}
+
+.ml-dashboard .notice {
+  margin: 20px 0;
+}
+
+  </style>
+ </head>
+
+ <body>
+  <div class="header">
+   <h1>💙 AUTICARE</h1>
+   <h2>Screening Submission Report</h2>
+   <p>AI-Assisted Autism Screening and Personalized Support System</p>
+  </div>
+
+  <h2>Screening Details</h2>
+
+  <div class="summary">
+   <p><strong>Screening ID:</strong> ${escapeHTML(currentScreeningId)}</p>
+   <p><strong>Age Group:</strong> ${escapeHTML(ageGroupLabels[currentScreeningAgeGroup] || currentScreeningAgeGroup)}</p>
+   <p><strong>Report Date:</strong> ${escapeHTML(new Date().toLocaleDateString())}</p>
+  </div>
+
+  <h2>Submission Summary</h2>
+
+  <div class="summary">
+   ${escapeHTML(submissionSummary).replace(/\n/g, "<br>")}
+  </div>
+
+  <h2>Question-by-Question Review</h2>
+
+  ${answerRows}
+
+  <h2>Important Information</h2>
+
+  <div class="disclaimer">
+   This report summarizes questionnaire responses submitted
+   through AUTICARE. The demonstration score is not an autism
+   likelihood, diagnosis, clinical score or measure of support needs.
+
+   AUTICARE's questionnaires are educational demonstration tools
+   and are not clinically validated diagnostic instruments.
+
+   This report does not replace professional evaluation or advice.
+   Please consult a qualified healthcare professional if you have
+   concerns or questions.
+  </div>
+
+  <button class="print-button" onclick="window.print()">
+   Print / Save as PDF
+  </button>
+ </body>
+ </html>
+ `;
+
+ reportWindow.document.open();
+ reportWindow.document.write(reportHTML);
+ reportWindow.document.close();
+ reportWindow.focus();
+}
+
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, character => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[character]);
+}
+
+async function loadScreeningHistory(profileId) {
+ historyProfileId = profileId;
+
+ const container = document.getElementById("historyList");
+ container.textContent = "Loading screening history...";
+
+ document.getElementById("historyProfileName").textContent = "";
+ document.getElementById("historyTotal").textContent = "0";
+
+ showSection("history");
+
+ try {
+  const result = await apiRequest("/api/profiles/" + profileId + "/screenings");
+
+  document.getElementById("historyProfileName").textContent =
+   "Profile: " + result.profile.name;
+
+  const screenings = result.screenings || [];
+
+  const hiddenKey = "auticare_hidden_history_" + profileId;
+
+  const hiddenIds = JSON.parse(
+   localStorage.getItem(hiddenKey) || "[]"
+  );
+
+  const visibleScreenings = screenings.filter(
+   screening => !hiddenIds.includes(Number(screening.id))
+  );
+
+  document.getElementById("historyTotal").textContent =
+   visibleScreenings.length;
+
+  container.innerHTML = "";
+
+  if (!visibleScreenings.length) {
+   container.innerHTML = `
+    <div class="notice">
+     No visible questionnaires found.
+     Your hidden screening records are still safely stored.
+    </div>`;
+   return;
+  }
+
+  visibleScreenings.forEach(screening => {
+   const card = document.createElement("div");
+   card.className = "profile-item";
+
+   const heading = document.createElement("h3");
+   heading.textContent = "Screening #" + screening.id;
+
+   const date = document.createElement("p");
+   date.textContent = "Date: " +
+    (screening.created_at
+     ? new Date(screening.created_at).toLocaleString()
+     : "Not available");
+
+   const age = document.createElement("p");
+   age.textContent = "Age Group: " + screening.age_group;
+
+   const type = document.createElement("p");
+   type.textContent = "Questionnaire: " + screening.questionnaire_type;
+
+   const score = document.createElement("p");
+   score.textContent = "Demonstration Score: " +
+    (screening.screening_score === null ||
+     screening.screening_score === undefined
+      ? "Not recorded"
+      : screening.screening_score +
+        " (see details for answer count)");
+
+   const status = document.createElement("p");
+   status.textContent = "Status: " +
+    (screening.screening_result || "Not recorded");
+
+   const prediction = document.createElement("p");
+   prediction.textContent = "AI Prediction: Not available";
+
+   const view = document.createElement("button");
+   view.textContent = "View Details";
+   view.onclick = () => loadScreeningDetails(screening.id);
+
+   card.append(heading,date,age,type,score,status,prediction,view);
+
+   container.appendChild(card);
+  });
+
+ } catch(error) {
+  container.innerHTML = "";
+
+  const p = document.createElement("p");
+  p.className = "error";
+  p.textContent = error.message;
+
+  container.appendChild(p);
+ }
+}
+
+function clearScreeningHistory() {
+ if (!historyProfileId) {
+  alert("No profile selected.");
+  return;
+ }
+
+ const confirmed = confirm(
+  "Hide all screening records from this profile's history? " +
+  "The records and answers will remain in the database."
+ );
+
+ if (!confirmed) return;
+
+ const hiddenKey =
+  "auticare_hidden_history_" + historyProfileId;
+
+ try {
+  const previousHiddenIds = JSON.parse(
+   localStorage.getItem(hiddenKey) || "[]"
+  );
+
+  apiRequest(
+   "/api/profiles/" + historyProfileId + "/screenings"
+  ).then(data => {
+
+   const allIds = (data.screenings || []).map(
+    screening => Number(screening.id)
+   );
+
+   const updatedIds = [
+    ...new Set([...previousHiddenIds, ...allIds])
+   ];
+
+   localStorage.setItem(
+    hiddenKey,
+    JSON.stringify(updatedIds)
+   );
+
+   loadScreeningHistory(historyProfileId);
+
+  }).catch(error => {
+   alert("Could not hide history: " + error.message);
+  });
+
+ } catch(error) {
+  alert("Could not read hidden history: " + error.message);
+ }
+}
+
+async function loadScreeningDetails(screeningId) {
+ const container = document.getElementById("historyDetailsContent");
+ container.textContent = "Loading screening details...";
+ showSection("historyDetails");
+ try {
+  const result = await apiRequest("/api/screenings/" + screeningId);
+  const screening = result.screening;
+  const answers = result.answers || [];
+  container.innerHTML = "";
+  const heading = document.createElement("h3");
+  heading.textContent = "Screening #" + screening.id;
+  container.appendChild(heading);
+  const counted = answers.filter(a =>
+   String(a.answer).trim().toLowerCase() !== "prefer not to answer"
+  ).length;
+  const excluded = answers.length - counted;
+  const details = [
+   ["Profile",screening.profile_name],
+   ["Date",screening.created_at ? new Date(screening.created_at).toLocaleString() : "Not available"],
+   ["Age Group",screening.age_group],
+   ["Questionnaire",screening.questionnaire_type],
+   ["Demonstration Score",screening.screening_score === null || screening.screening_score === undefined ? "Not recorded" : screening.screening_score + " / " + counted],
+   ["Questions counted",counted],
+   ["Prefer not to answer",excluded],
+   ["Status",screening.screening_result || "Not recorded"],
+   ["AI Prediction","Not available"]
+  ];
+  details.forEach(([label,value]) => {
+   const p = document.createElement("p");
+   p.textContent = label + ": " + (value ?? "Not available");
+   container.appendChild(p);
+  });
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = "The demonstration score is a simple summary of selected answers. It is not a clinical assessment or autism prediction.";
+  container.appendChild(note);
+  const answerHeading = document.createElement("h3");
+  answerHeading.textContent = "Saved Answers";
+  container.appendChild(answerHeading);
+  if (!answers.length) {
+   const empty = document.createElement("p");
+   empty.className = "muted";
+   empty.textContent = "No answers have been saved for this screening.";
+   container.appendChild(empty);
+  } else {
+   answers.forEach(answer => {
+    const card = document.createElement("div");
+    card.className = "question";
+    const question = document.createElement("p");
+    question.textContent = answer.question_number + ". " + answer.question_text;
+    const response = document.createElement("p");
+    response.textContent = "Answer: " + answer.answer;
+    card.append(question,response);
+    container.appendChild(card);
+   });
+  }
+ } catch(error) {
+  container.innerHTML = "";
+  const p = document.createElement("p");
+  p.className = "error";
+  p.textContent = error.message;
+  container.appendChild(p);
+ }
+}
+
+function backToHistory() {
+ if (historyProfileId) loadScreeningHistory(historyProfileId);
+ else showSection("profiles");
+}
+
+const supportData = {
+ child: [
+  ["communication","Communication Support","Offer simple choices, allow response time, use clear language and respect gestures or communication devices."],
+  ["routine","Daily Routine Support","Use visual schedules, prepare for changes, break tasks into steps and show what comes next."],
+  ["sensory","Sensory-Friendly Activities","Notice uncomfortable sensory experiences, offer quiet spaces and respect sensory preferences."],
+  ["social","Social Interaction","Explore shared interests, offer comfortable social opportunities and respect the choice to take a break."],
+  ["learning","Learning Support","Use visual examples, break tasks into steps and allow flexible ways to learn."],
+  ["emotional","Emotional Wellbeing","Use feeling charts if helpful, listen without judgement and identify situations that cause stress."],
+  ["independence","Independence Skills","Practice everyday tasks in small steps, offer choices and recognize effort."]
+ ],
+ adolescent: [
+  ["communication","Communication Support","Allow processing time, use direct language, discuss communication preferences and encourage self-advocacy."],
+  ["routine","Routine and Organization","Use planners, break assignments into smaller tasks and include rest in the schedule."],
+  ["sensory","Sensory Support","Plan breaks from noisy spaces, explore comfortable study areas and discuss suitable adjustments."],
+  ["social","Social Communication","Explore interest-based groups, discuss boundaries and respect different social preferences."],
+  ["learning","Education Support","Use assignment planners, written instructions and flexible study spaces."],
+  ["emotional","Emotional Wellbeing","Notice signs of stress, identify trusted people and encourage self-acceptance."],
+  ["independence","Growing Independence","Practice planning, safe travel, communicating support needs and personal goal-setting."]
+ ],
+ adult: [
+  ["communication","Communication Support","Request clear instructions, use written messages when helpful and communicate boundaries."],
+  ["routine","Daily Routine Management","Use reminders, task lists, preparation for changes and planned recovery time."],
+  ["sensory","Sensory-Friendly Environment","Explore lighting and sound adjustments and plan breaks from demanding environments."],
+  ["social","Social Connection","Explore interest-based communities, choose comfortable settings and communicate preferences."],
+  ["learning","Learning and Skill Development","Use structured learning plans, practical demonstrations and smaller milestones."],
+  ["emotional","Emotional Wellbeing","Notice stress, identify relaxing activities and connect with trusted people."],
+  ["independence","Independent Living and Work","Use household checklists, organize appointments and explore suitable workplace adjustments."]
+ ]
+};
+
+const supportActivityData = {
+  communication: {
+    activity: "Practice communicating choices using speech, writing, pictures or gestures.",
+    goal: "Identify one comfortable way to express a need or preference."
+  },
+
+  sensory: {
+    activity: "Explore a comfortable quiet space and notice which sounds, lights or textures feel comfortable.",
+    goal: "Identify one environmental adjustment that improves comfort."
+  },
+
+  routine: {
+    activity: "Create a simple daily schedule using a notebook, checklist or visual planner.",
+    goal: "Try following one preferred daily routine."
+  },
+
+  social: {
+    activity: "Explore an enjoyable activity with a trusted person who shares a similar interest.",
+    goal: "Identify one comfortable way to connect with another person."
+  },
+
+  emotional: {
+    activity: "Use a feelings chart, journal or preferred method to express emotions.",
+    goal: "Identify one helpful way to communicate feelings or take a break."
+  },
+
+  learning: {
+    activity: "Choose a small learning task and divide it into manageable steps.",
+    goal: "Complete one manageable step at a comfortable pace."
+  },
+
+  independence: {
+    activity: "Practice one everyday activity, such as organizing belongings or preparing a simple task checklist.",
+    goal: "Build confidence in one personally chosen daily activity."
+  }
+};
+function generatePersonalizedSupportPlan() {
+  const ageGroup = currentScreeningAgeGroup;
+
+  if (!ageGroup || !supportData[ageGroup]) {
+    alert("Please complete a questionnaire before generating a support plan.");
+    return;
+  }
+
+  const selectedAreas = Array.from(
+    document.querySelectorAll(".plan-area:checked")
+  ).map(item => item.value);
+
+  if (selectedAreas.length === 0) {
+    alert("Please select at least one support area.");
+    return;
+  }
+
+  const strengths = document.getElementById("planStrengths").value.trim();
+  const preferences = document.getElementById("planPreferences").value.trim();
+
+  const results = document.getElementById("personalizedPlanResults");
+  results.innerHTML = "";
+  document.getElementById("savePlanButton").classList.remove("hidden");
+document.getElementById("savePlanMessage").textContent = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Your Personalized Support Activities";
+  results.appendChild(heading);
+
+  supportData[ageGroup].forEach(item => {
+    const [area, title, description] = item;
+
+    if (selectedAreas.includes(area)) {
+      const card = document.createElement("div");
+      card.className = "routine-task-card";
+
+      const cardTitle = document.createElement("h3");
+      cardTitle.textContent = title;
+
+      const cardDescription = document.createElement("p");
+      cardDescription.textContent = description;
+
+      const activity = supportActivityData[area];
+
+      const activityTitle = document.createElement("h4");
+      activityTitle.textContent = "Suggested Activity";
+
+      const activityText = document.createElement("p");
+      activityText.textContent = activity.activity;
+
+      const goalTitle = document.createElement("h4");
+      goalTitle.textContent = "Small Achievable Goal";
+
+      const goalText = document.createElement("p");
+      goalText.textContent = activity.goal;
+
+      card.appendChild(cardTitle);
+      card.appendChild(cardDescription);
+      card.appendChild(activityTitle);
+      card.appendChild(activityText);
+      card.appendChild(goalTitle);
+      card.appendChild(goalText);
+
+      results.appendChild(card);
+    }
+  });
+
+  if (strengths) {
+    const strengthsText = document.createElement("p");
+    strengthsText.textContent =
+      "Personal interests and strengths: " + strengths;
+    results.appendChild(strengthsText);
+  }
+
+  if (preferences) {
+    const preferencesText = document.createElement("p");
+    preferencesText.textContent =
+      "Comfort preferences: " + preferences;
+    results.appendChild(preferencesText);
+  }
+
+  const note = document.createElement("p");
+  note.className = "notice";
+  note.textContent =
+    "These are educational suggestions, not a diagnosis or clinical treatment. Activities and goals can be adapted to individual preferences.";
+  results.appendChild(note);
+}
+function savePersonalizedSupportPlan() {
+  const ageGroup = currentScreeningAgeGroup;
+
+  if (!ageGroup || !supportData[ageGroup]) {
+    alert("Please complete a questionnaire first.");
+    return;
+  }
+
+  const selectedAreas = Array.from(
+    document.querySelectorAll(".plan-area:checked")
+  ).map(item => item.value);
+
+  if (selectedAreas.length === 0) {
+    alert("Please select at least one support area.");
+    return;
+  }
+
+  const strengths = document.getElementById("planStrengths").value.trim();
+  const preferences = document.getElementById("planPreferences").value.trim();
+
+  const fullPlan = supportData[ageGroup]
+    .filter(item => selectedAreas.includes(item[0]))
+    .map(item => ({
+      area: item[0],
+      title: item[1],
+      description: item[2],
+      activity: supportActivityData[item[0]].activity,
+      goal: supportActivityData[item[0]].goal
+    }));
+
+  const plan = {
+    ageGroup: ageGroup,
+    areas: selectedAreas,
+    strengths: strengths,
+    preferences: preferences,
+    fullPlan: fullPlan,
+    date: new Date().toLocaleString()
+  };
+
+  let savedPlans = [];
+
+  try {
+    savedPlans = JSON.parse(
+      localStorage.getItem("auticare_saved_support_plans") || "[]"
+    );
+
+    if (!Array.isArray(savedPlans)) {
+      savedPlans = [];
+    }
+  } catch (error) {
+    savedPlans = [];
+  }
+
+  savedPlans.push(plan);
+
+  localStorage.setItem(
+    "auticare_saved_support_plans",
+    JSON.stringify(savedPlans)
+  );
+
+  document.getElementById("savePlanMessage").textContent =
+    "Your complete support plan has been saved successfully!";
+}
+function loadSavedSupportPlans() {
+  const container = document.getElementById("savedPlansList");
+  container.innerHTML = "";
+
+  let savedPlans = [];
+
+  try {
+    savedPlans = JSON.parse(
+      localStorage.getItem("auticare_saved_support_plans") || "[]"
+    );
+
+    if (!Array.isArray(savedPlans)) {
+      savedPlans = [];
+    }
+  } catch (error) {
+    savedPlans = [];
+  }
+
+  if (savedPlans.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "You have not saved any support plans yet.";
+    container.appendChild(message);
+    return;
+  }
+
+  const areaNames = {
+    communication: "Communication",
+    sensory: "Sensory Comfort",
+    routine: "Daily Routines",
+    social: "Social Situations",
+    emotional: "Emotional Wellbeing",
+    learning: "Learning and Education",
+    independence: "Independence and Daily Living"
+  };
+
+  savedPlans.forEach((plan, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Support Plan " + (index + 1);
+
+    const age = document.createElement("p");
+    age.textContent = "Age Group: " + plan.ageGroup;
+
+    const areas = document.createElement("p");
+    areas.textContent = "Support Areas: " +
+      (plan.areas || []).map(area => areaNames[area] || area).join(", ");
+
+    const strengths = document.createElement("p");
+    strengths.textContent = "Interests and Strengths: " +
+      (plan.strengths || "Not provided");
+
+    const preferences = document.createElement("p");
+    preferences.textContent = "Comfort Preferences: " +
+      (plan.preferences || "Not provided");
+
+    const date = document.createElement("p");
+    date.textContent = "Saved On: " + plan.date;
+const viewButton = document.createElement("button");
+viewButton.textContent = "View Full Plan";
+viewButton.className = "secondary";
+viewButton.onclick = () => viewSavedSupportPlan(index);
+
+card.appendChild(viewButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "Delete Plan";
+    deleteButton.onclick = () => deleteSavedSupportPlan(index);
+
+    card.appendChild(heading);
+    card.appendChild(age);
+    card.appendChild(areas);
+    card.appendChild(strengths);
+    card.appendChild(preferences);
+    card.appendChild(date);
+    card.appendChild(deleteButton);
+
+    container.appendChild(card);
+  });
+}
+function addRoutineTask() {
+  const taskName = document.getElementById("routineTask").value.trim();
+  const taskTime = document.getElementById("routineTime").value;
+  const period = document.getElementById("routinePeriod").value;
+
+  if (!taskName) {
+    alert("Please enter an activity name.");
+    return;
+  }
+
+  let tasks = JSON.parse(
+    localStorage.getItem("auticare_routine_tasks") || "[]"
+  );
+
+  if (!Array.isArray(tasks)) {
+    tasks = [];
+  }
+
+  tasks.push({
+    name: taskName,
+    time: taskTime,
+    period: period,
+    completed: false,
+     createdOn: new Date().toLocaleDateString("en-CA"),
+  completedOn: null
+  });
+
+  localStorage.setItem(
+    "auticare_routine_tasks",
+    JSON.stringify(tasks)
+  );
+
+  document.getElementById("routineTask").value = "";
+  document.getElementById("routineTime").value = "";
+
+  loadRoutineTasks();
+}
+
+function loadRoutineTasks() {
+  const container = document.getElementById("routineTaskList");
+  container.innerHTML = "";
+
+  let tasks = [];
+
+  try {
+    tasks = JSON.parse(
+      localStorage.getItem("auticare_routine_tasks") || "[]"
+    );
+
+    if (!Array.isArray(tasks)) {
+      tasks = [];
+    }
+  } catch (error) {
+    tasks = [];
+  }
+
+  if (tasks.length === 0) {
+    container.textContent = "No activities added yet. Create your first daily activity!";
+    return;
+  }
+
+  const periods = ["Morning", "Afternoon", "Evening", "Night"];
+
+  periods.forEach(period => {
+    const periodTasks = tasks
+      .map((task, index) => ({ ...task, index }))
+      .filter(task => task.period === period);
+
+    if (periodTasks.length === 0) return;
+
+    const heading = document.createElement("h3");
+    heading.textContent = period;
+    container.appendChild(heading);
+
+    periodTasks.forEach(task => {
+      const card = document.createElement("div");
+      card.className = "card routine-task-card";
+
+      const title = document.createElement("h4");
+      title.textContent = task.name;
+
+      const time = document.createElement("p");
+      time.textContent = task.time
+        ? "Preferred time: " + task.time
+        : "Time not specified";
+
+      const status = document.createElement("p");
+      status.textContent = task.completed
+        ? "Completed ✓"
+        : "Not completed yet";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.completed;
+      checkbox.onchange = () => {
+        let currentTasks = JSON.parse(
+          localStorage.getItem("auticare_routine_tasks") || "[]"
+        );
+
+        currentTasks[task.index].completed = checkbox.checked;
+        currentTasks[task.index].completedOn = checkbox.checked
+  ? new Date().toLocaleDateString("en-CA")
+  : null;
+
+        localStorage.setItem(
+          "auticare_routine_tasks",
+          JSON.stringify(currentTasks)
+        );
+
+        loadRoutineTasks();
+      };
+
+      const label = document.createElement("label");
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(" Mark as completed"));
+
+      card.appendChild(title);
+      card.appendChild(time);
+      card.appendChild(status);
+      card.appendChild(label);
+      const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Activity";
+deleteButton.className = "danger";
+
+deleteButton.onclick = () => {
+  let currentTasks = JSON.parse(
+    localStorage.getItem("auticare_routine_tasks") || "[]"
+  );
+
+  currentTasks.splice(task.index, 1);
+
+  localStorage.setItem(
+    "auticare_routine_tasks",
+    JSON.stringify(currentTasks)
+  );
+
+  loadRoutineTasks();
+};
+
+card.appendChild(deleteButton);
+
+      container.appendChild(card);
+    });
+  });
+}
+function enableRoutineReminders() {
+  if (!("Notification" in window)) {
+    alert("Your browser does not support notifications.");
+    return;
+  }
+
+  Notification.requestPermission().then(permission => {
+    const message = document.getElementById("routineReminderMessage");
+
+    if (permission === "granted") {
+      message.textContent =
+        "Daily reminders enabled! Keep AUTICARE open to receive reminders.";
+
+      scheduleRoutineReminders();
+    } else {
+      message.textContent =
+        "Notifications are blocked. Please allow notifications in your browser settings.";
+    }
+  });
+}
+function scheduleRoutineReminders() {
+  let tasks = [];
+
+  try {
+    tasks = JSON.parse(
+      localStorage.getItem("auticare_routine_tasks") || "[]"
+    );
+  } catch (error) {
+    tasks = [];
+  }
+
+  const now = new Date();
+
+  tasks.forEach(task => {
+    if (!task.time || task.completed) return;
+
+    const [hours, minutes] = task.time.split(":").map(Number);
+
+    const reminderTime = new Date();
+    reminderTime.setHours(hours, minutes, 0, 0);
+
+    const delay = reminderTime.getTime() - now.getTime();
+
+    if (delay > 0) {
+      setTimeout(() => {
+        new Notification("💙 AUTICARE Daily Reminder", {
+          body: "It's time for: " + task.name
+        });
+      }, delay);
+    }
+  });
+}
+function loadSuggestedRoutineActivities() {
+  const ageGroup = document.getElementById("routineAgeGroup").value;
+  const container = document.getElementById("suggestedRoutineActivities");
+
+  const suggestions = {
+    child: [
+      ["Morning hygiene", "Morning"],
+      ["Play and creative activities", "Morning"],
+      ["Lunch and rest", "Afternoon"],
+      ["Homework or learning", "Evening"],
+      ["Bedtime story", "Night"]
+    ],
+
+    adolescent: [
+      ["Morning preparation", "Morning"],
+      ["School or study time", "Morning"],
+      ["Lunch and relaxation", "Afternoon"],
+      ["Homework and hobbies", "Evening"],
+      ["Prepare for tomorrow", "Night"]
+    ],
+
+    adult: [
+      ["Morning self-care", "Morning"],
+      ["Work or personal tasks", "Morning"],
+      ["Lunch and rest break", "Afternoon"],
+      ["Exercise or personal interests", "Evening"],
+      ["Prepare for the next day", "Night"]
+    ]
+  };
+
+  container.innerHTML = "";
+
+  suggestions[ageGroup].forEach(item => {
+    const activityName = item[0];
+    const period = item[1];
+
+    const card = document.createElement("div");
+    card.className = "routine-task-card";
+
+    const title = document.createElement("h4");
+    title.textContent = activityName;
+
+    const periodText = document.createElement("p");
+    periodText.textContent = "Suggested period: " + period;
+
+    const addButton = document.createElement("button");
+    addButton.textContent = "Add This Activity";
+
+    addButton.onclick = () => {
+      document.getElementById("routineTask").value = activityName;
+      document.getElementById("routinePeriod").value = period;
+      document.getElementById("routineTime").focus();
+    };
+
+    card.appendChild(title);
+    card.appendChild(periodText);
+    card.appendChild(addButton);
+
+    container.appendChild(card);
+  });
+}
+function saveProgressEntry() {
+  const strategy = document.getElementById("progressStrategy").value.trim();
+  const result = document.getElementById("progressResult").value;
+  const changes = document.getElementById("progressChanges").value.trim();
+
+  if (!strategy) {
+    alert("Please enter the support strategy you tried.");
+    return;
+  }
+
+  let entries = [];
+
+  try {
+    entries = JSON.parse(
+      localStorage.getItem("auticare_progress_entries") || "[]"
+    );
+
+    if (!Array.isArray(entries)) {
+      entries = [];
+    }
+  } catch (error) {
+    entries = [];
+  }
+
+  entries.push({
+    strategy: strategy,
+    result: result,
+    changes: changes,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    "auticare_progress_entries",
+    JSON.stringify(entries)
+  );
+
+  document.getElementById("progressStrategy").value = "";
+  document.getElementById("progressChanges").value = "";
+
+  document.getElementById("progressMessage").textContent =
+    "Your progress entry has been saved successfully!";
+
+  loadProgressHistory();
+}
+function loadProgressHistory() {
+  const container = document.getElementById("progressHistory");
+  container.innerHTML = "";
+
+  let entries = [];
+
+  try {
+    entries = JSON.parse(
+      localStorage.getItem("auticare_progress_entries") || "[]"
+    );
+
+    if (!Array.isArray(entries)) {
+      entries = [];
+    }
+  } catch (error) {
+    entries = [];
+  }
+
+  if (entries.length === 0) {
+    container.textContent =
+      "No progress entries yet. Your saved entries will appear here.";
+    return;
+  }
+
+  entries.forEach((entry, index) => {
+    const card = document.createElement("div");
+    card.className = "routine-task-card";
+
+    const strategy = document.createElement("h4");
+    strategy.textContent = entry.strategy;
+
+    const result = document.createElement("p");
+    result.textContent = "Experience: " + entry.result;
+
+    const changes = document.createElement("p");
+    changes.textContent =
+      "Possible changes: " + (entry.changes || "Not provided");
+
+    const date = document.createElement("p");
+    date.textContent = "Recorded on: " + entry.date;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete Entry";
+    deleteButton.className = "danger";
+    deleteButton.onclick = () => deleteProgressEntry(index);
+
+    card.appendChild(strategy);
+    card.appendChild(result);
+    card.appendChild(changes);
+    card.appendChild(date);
+    card.appendChild(deleteButton);
+
+    container.appendChild(card);
+  });
+}
+function deleteProgressEntry(index) {
+  const confirmDelete = confirm(
+    "Are you sure you want to delete this progress entry?"
+  );
+
+  if (!confirmDelete) {
+    return;
+  }
+
+  let entries = JSON.parse(
+    localStorage.getItem("auticare_progress_entries") || "[]"
+  );
+
+  entries.splice(index, 1);
+
+  localStorage.setItem(
+    "auticare_progress_entries",
+    JSON.stringify(entries)
+  );
+
+  loadProgressHistory();
+}
+function updateDashboardOverview() {
+  function getSavedData(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  const supportPlans = getSavedData("auticare_saved_support_plans");
+  const routineTasks = getSavedData("auticare_routine_tasks");
+  const progressEntries = getSavedData("auticare_progress_entries");
+
+  const completedTasks = routineTasks.filter(
+    task => task.completed === true
+  ).length;
+
+  document.getElementById("totalSupportPlans").textContent =
+    supportPlans.length;
+
+  document.getElementById("totalRoutineTasks").textContent =
+    routineTasks.length;
+
+  document.getElementById("completedRoutineTasks").textContent =
+    completedTasks;
+
+  document.getElementById("totalProgressEntries").textContent =
+    progressEntries.length;
+}
+
+function updateProgressChart() {
+  let tasks = [];
+
+  try {
+    tasks = JSON.parse(
+      localStorage.getItem("auticare_routine_tasks") || "[]"
+    );
+
+    if (!Array.isArray(tasks)) {
+      tasks = [];
+    }
+  } catch (error) {
+    tasks = [];
+  }
+
+  const completed = tasks.filter(
+    task => task.completed === true
+  ).length;
+
+  const pending = tasks.length - completed;
+  const total = tasks.length;
+
+  const completedPercentage =
+    total === 0 ? 0 : (completed / total) * 100;
+
+  const pendingPercentage =
+    total === 0 ? 0 : (pending / total) * 100;
+
+  document.getElementById("completedBar").style.width =
+    completedPercentage + "%";
+
+  document.getElementById("pendingBar").style.width =
+    pendingPercentage + "%";
+
+  document.getElementById("completedChartCount").textContent =
+    completed;
+
+  document.getElementById("pendingChartCount").textContent =
+    pending;
+}
+function updateWeeklyProgress() {
+  let tasks = [];
+
+  try {
+    tasks = JSON.parse(
+      localStorage.getItem("auticare_routine_tasks") || "[]"
+    );
+
+    if (!Array.isArray(tasks)) tasks = [];
+  } catch (error) {
+    tasks = [];
+  }
+
+  const today = new Date();
+  const dates = [];
+
+  // Get the last 7 days, including today.
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() - i
+    );
+
+    dates.push(date.toLocaleDateString("en-CA"));
+  }
+
+  const chart = document.getElementById("weeklyProgressChart");
+  chart.innerHTML = "";
+
+  dates.forEach(date => {
+    const count = tasks.filter(
+      task => task.completedOn === date
+    ).length;
+
+    const dayName = new Date(date + "T12:00:00")
+      .toLocaleDateString("en-US", { weekday: "short" });
+
+    const row = document.createElement("div");
+    row.className = "weekly-day";
+
+    row.innerHTML = `
+      <span class="weekly-day-name">${dayName}</span>
+      <div class="weekly-track">
+        <div class="weekly-fill"></div>
+      </div>
+      <strong>${count}</strong>
+    `;
+
+    const bar = row.querySelector(".weekly-fill");
+    bar.style.width = (count > 0 ? 100 : 0) + "%";
+
+    chart.appendChild(row);
+  });
+
+  // Calculate completion rate for activities created this week.
+  const weeklyTasks = tasks.filter(
+    task => dates.includes(task.createdOn)
+  );
+
+  const completed = weeklyTasks.filter(
+    task => task.completed === true
+  ).length;
+
+  const percentage = weeklyTasks.length === 0
+    ? 0
+    : Math.round((completed / weeklyTasks.length) * 100);
+
+  document.getElementById("weeklyCompleted").textContent = completed;
+  document.getElementById("weeklyPercentage").textContent =
+    percentage + "%";
+}
+function loadRecentActivity() {
+  const container = document.getElementById("recentActivityList");
+  container.innerHTML = "";
+
+  function getData(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  const plans = getData("auticare_saved_support_plans");
+  const tasks = getData("auticare_routine_tasks");
+  const entries = getData("auticare_progress_entries");
+
+  const activities = [];
+
+  plans.forEach(plan => {
+    activities.push({
+      title: "💙 Support Plan Saved",
+      description: "Age group: " + plan.ageGroup,
+      date: plan.date
+    });
+  });
+
+  entries.forEach(entry => {
+    activities.push({
+      title: "📈 Progress Entry Saved",
+      description: entry.strategy,
+      date: entry.date
+    });
+  });
+
+  activities.sort((a, b) =>
+    new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
+  activities.slice(0, 5).forEach(activity => {
+    const card = document.createElement("div");
+    card.className = "routine-task-card";
+
+    const title = document.createElement("h4");
+    title.textContent = activity.title;
+
+    const description = document.createElement("p");
+    description.textContent = activity.description;
+
+    const date = document.createElement("p");
+    date.textContent = "Date: " + activity.date;
+
+    card.appendChild(title);
+    card.appendChild(description);
+    card.appendChild(date);
+
+    container.appendChild(card);
+  });
+
+  if (tasks.length > 0) {
+    const heading = document.createElement("h3");
+    heading.textContent = "📅 Activities in Your Daily Routine";
+    container.appendChild(heading);
+
+    tasks.forEach(task => {
+      const item = document.createElement("p");
+      item.textContent =
+        (task.completed ? "✅ " : "🕒 ") +
+        task.name + " (" + task.period + ")";
+
+      container.appendChild(item);
+    });
+  }
+
+  if (activities.length === 0 && tasks.length === 0) {
+    container.textContent = "No recent activities yet.";
+  }
+}
+function viewSavedSupportPlan(index) {
+  const savedPlans = JSON.parse(
+    localStorage.getItem("auticare_saved_support_plans") || "[]"
+  );
+
+  const plan = savedPlans[index];
+
+  if (!plan) {
+    alert("Support plan not found.");
+    return;
+  }
+
+  const container = document.getElementById("savedPlansList");
+  container.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "💙 Complete Support Plan";
+  container.appendChild(heading);
+
+  if (!Array.isArray(plan.fullPlan) || plan.fullPlan.length === 0) {
+    const message = document.createElement("p");
+    message.textContent =
+      "This older saved plan contains basic details only. Generate and save a new plan to view its activities and goals.";
+    container.appendChild(message);
+  } else {
+    plan.fullPlan.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.description;
+
+      const activityTitle = document.createElement("h4");
+      activityTitle.textContent = "Suggested Activity";
+
+      const activity = document.createElement("p");
+      activity.textContent = item.activity;
+
+      const goalTitle = document.createElement("h4");
+      goalTitle.textContent = "Small Achievable Goal";
+
+      const goal = document.createElement("p");
+      goal.textContent = item.goal;
+
+      card.appendChild(title);
+      card.appendChild(description);
+      card.appendChild(activityTitle);
+      card.appendChild(activity);
+      card.appendChild(goalTitle);
+      card.appendChild(goal);
+
+      container.appendChild(card);
+    });
+  }
+
+  const strengths = document.createElement("p");
+  strengths.textContent =
+    "Personal interests and strengths: " + (plan.strengths || "Not provided");
+
+  const preferences = document.createElement("p");
+  preferences.textContent =
+    "Comfort preferences: " + (plan.preferences || "Not provided");
+
+  container.appendChild(strengths);
+  container.appendChild(preferences);
+  const downloadButton = document.createElement("button");
+downloadButton.textContent = "📄 Download Support Plan as PDF";
+downloadButton.onclick = () => window.print();
+
+container.appendChild(downloadButton);
+
+  const backButton = document.createElement("button");
+  backButton.textContent = "Back to Saved Plans";
+  backButton.className = "secondary";
+  backButton.onclick = loadSavedSupportPlans;
+
+  container.appendChild(backButton);
+}
+function updateSupport() {
+ const age = document.getElementById("supportAgeGroup").value;
+ const category = document.getElementById("supportCategory").value;
+ const container = document.getElementById("supportRecommendations");
+ container.innerHTML = "";
+ const entries = (supportData[age] || []).filter(item =>
+  category === "all" || item[0] === category
+ );
+ entries.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "support-card";
+  const title = document.createElement("h3");
+  title.textContent = item[1];
+  const description = document.createElement("p");
+  description.textContent = item[2];
+  card.append(title,description);
+  container.appendChild(card);
+ });
+ if (!entries.length) container.textContent = "No recommendations found.";
+}
+
+function openSupport() {
+ showSection("support");
+}
+
+showSection("home");
+</script>
+</body>
+</html>

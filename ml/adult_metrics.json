@@ -1,0 +1,58 @@
+{
+    "project": "AUTICARE",
+    "age_group": "adult",
+    "experiment": "Kaggle questionnaire-label classification",
+    "original_records": 3205,
+    "unique_questionnaire_patterns": 657,
+    "training_records": 525,
+    "testing_records": 132,
+    "features": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10"
+    ],
+    "target": "Class",
+    "selected_model": "Logistic Regression",
+    "model_metrics": {
+        "Logistic Regression": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "confusion_matrix": [
+                [
+                    104,
+                    0
+                ],
+                [
+                    0,
+                    28
+                ]
+            ]
+        },
+        "Random Forest": {
+            "accuracy": 0.7955,
+            "precision": 0.5161,
+            "recall": 0.5714,
+            "f1_score": 0.5424,
+            "confusion_matrix": [
+                [
+                    89,
+                    15
+                ],
+                [
+                    12,
+                    16
+                ]
+            ]
+        }
+    },
+    "important_limitation": "Experimental dataset-label classification only. Dataset labels are perfectly separated by the A1-A10 answer total. Results do not demonstrate clinical validity or autism diagnostic ability. This model is not connected to AUTICARE screening."
+}

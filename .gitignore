@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# AUTICARE project protection
+
+# Kaggle credentials
+.kaggle/
+access_token
+
+# Local datasets
+resourses/kaggle_age_datasets/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+
+# Python virtual environments
+backend/venv/
+
+# Editor settings
+.vscode/
+
+# Temporary test datasets
+adult_dummy.csv
+resources_dummy.csv

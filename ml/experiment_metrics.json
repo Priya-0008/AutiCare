@@ -1,0 +1,90 @@
+{
+    "project": "AUTICARE",
+    "experiment": "Grouped child dataset classification",
+    "features": [
+        "A1_Score",
+        "A2_Score",
+        "A3_Score",
+        "A4_Score",
+        "A5_Score",
+        "A6_Score",
+        "A7_Score",
+        "A8_Score",
+        "A9_Score",
+        "A10_Score"
+    ],
+    "target": "Class/ASD",
+    "training_records": 123,
+    "testing_records": 31,
+    "unique_records": 154,
+    "conflicting_combinations_removed": 0,
+    "split_method": "GroupShuffleSplit",
+    "selected_model": "Logistic Regression",
+    "model_metrics": {
+        "Logistic Regression": {
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "confusion_matrix": [
+                [
+                    20,
+                    0
+                ],
+                [
+                    0,
+                    11
+                ]
+            ]
+        },
+        "Decision Tree": {
+            "accuracy": 0.7419,
+            "precision": 0.6,
+            "recall": 0.8182,
+            "f1_score": 0.6923,
+            "confusion_matrix": [
+                [
+                    14,
+                    6
+                ],
+                [
+                    2,
+                    9
+                ]
+            ]
+        },
+        "Random Forest": {
+            "accuracy": 0.9032,
+            "precision": 0.8333,
+            "recall": 0.9091,
+            "f1_score": 0.8696,
+            "confusion_matrix": [
+                [
+                    18,
+                    2
+                ],
+                [
+                    1,
+                    10
+                ]
+            ]
+        },
+        "Support Vector Machine": {
+            "accuracy": 0.9677,
+            "precision": 1.0,
+            "recall": 0.9091,
+            "f1_score": 0.9524,
+            "confusion_matrix": [
+                [
+                    20,
+                    0
+                ],
+                [
+                    1,
+                    10
+                ]
+            ]
+        }
+    },
+    "note": "Experimental classification of dataset labels only. The dataset labels are perfectly separated by the A1-A10 answer total. Results do not demonstrate clinical validity or autism diagnostic ability."
+}
